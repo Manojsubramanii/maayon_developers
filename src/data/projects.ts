@@ -52,8 +52,8 @@ export type Project = {
 };
 
 const FEATURES: Project["features"] = [
-  { icon: "road", text: "Well-planned roads and traffic layout" },
-  { icon: "bricks", text: "High-quality construction materials" },
+  { icon: "road", text: "Well planned roads and traffic layout" },
+  { icon: "bricks", text: "High quality construction materials" },
   { icon: "shield", text: "Safe and secure living environment" },
   { icon: "documents", text: "Complete legal documents and registrations" },
 ];
@@ -69,7 +69,7 @@ export const PROJECTS: Project[] = [
     img: land1,
     tagline: "Land, planned for generations.",
     overview:
-      "Krishna Gardens is a completed plotted development by Maayon Developers in Trichy — land laid out to be built on, lived on and passed down.",
+      "Krishna Gardens is a completed plotted development by Maayon Developers in Trichy  land laid out to be built on, lived on and passed down.",
     facts: [
       { label: "Type", value: "Residential plots" },
       { label: "Handover", value: "Completed" },
@@ -93,11 +93,11 @@ export const PROJECTS: Project[] = [
     img: residences,
     tagline: "Quality homes, now taking shape.",
     overview:
-      "Kailash Avenue is a thoughtfully planned residential development in Kondayampettai Agraharam, Thiruvanaikovil — homes planned around light, ventilation and everyday comfort." +
+      "Kailash Avenue is a thoughtfully planned residential development in Kondayampettai Agraharam, Thiruvanaikovil homes planned around light, ventilation and everyday comfort." +
       "\n\n" +
       "With over 20 years of experience and 400+ homes built, Anjana Builders brings a wealth of knowledge and an established track record in construction. In collaboration with Maayon Developers, Kailash Avenue brings together two organisations with a shared vision of creating quality spaces and meaningful developments." +
       "\n\n" +
-      "Every home is designed with equal weight on architecture and construction quality — planned around natural light, ventilation, efficient use of space, the daily lifestyle of the family and future needs. From Vastu-compliant spatial planning to careful material selection and on-site supervision, each decision is guided by how your family will live, grow and thrive." +
+      "Every home is designed with equal weight on architecture and construction quality  planned around natural light, ventilation, efficient use of space, the daily lifestyle of the family and future needs. From Vastu compliant spatial planning to careful material selection and on-site supervision, each decision is guided by how your family will live, grow and thrive." +
       "\n\n" +
       "A collaboration built on experience, shared values and a vision for the future.",
     facts: [

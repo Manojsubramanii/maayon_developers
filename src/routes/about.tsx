@@ -108,19 +108,19 @@ const TEAM = [
     role: "Founder",
     name: "Mr. Venkadaraman",
     img: venkadaraman,
-    bio: "Visionary founder who established Maayon with a commitment to quality and tradition.",
+    bio: "Established the foundation of the business with a belief in quality, honest trade and lasting relationships. His vision laid the groundwork for the organisation's journey across generations.",
   },
   {
     role: "Managing Director",
     name: "Mr. Ramakrishnan V",
     img: ramakrishnan,
-    bio: "Leading the company with innovation while preserving our heritage and values of excellence.",
+    bio: "Carrying forward the family's business legacy, he leads the organisation with a focus on business growth, strong relationships and responsible management",
   },
   {
     role: "Chief Operating Officer",
     name: "Ms. Apoorva Ramakrishnan",
     img: apoorva,
-    bio: "Driving operational excellence and expanding our reach with sustainable practices.",
+    bio: "Secured All India Rank 16 and graduated in Architecture from the School of Planning and Architecture, New Delhi. She now leads the organisation's operations and strategic growth, bringing an architectural perspective, structured thinking and a vision for building the next phase of the business.",
   },
 ];
 
@@ -156,7 +156,7 @@ function About() {
                 Built on trust, lasting relationships, and attention to every detail.
               </h2>
               <p className="rv mt-5 text-base leading-relaxed text-olive/90" style={d(180)}>
-                At Maayon Developers, these principles guide the way we approach every project —
+                At Maayon Developers, these principles guide the way we approach every project 
                 from identifying the right opportunities to planning, designing, and execution. We
                 believe every development deserves a balance of thoughtful planning and quality
                 construction.
@@ -335,7 +335,8 @@ function LeadershipShowcase() {
                 key={m.role}
                 className="flex w-full shrink-0 flex-col px-6 pb-8 pt-8 text-center"
               >
-                <div className="mx-auto h-28 w-28 overflow-hidden rounded-full ring-4 ring-ivory">
+                {/* Rectangular portrait */}
+                <div className="mx-auto aspect-[4/5] w-full max-w-[240px] overflow-hidden border border-border bg-ivory">
                   <img
                     src={m.img}
                     alt={`${m.name}, ${m.role}`}
@@ -392,15 +393,16 @@ function LeadershipShowcase() {
           {TEAM.map((m, i) => (
             <Reveal key={m.role} className="h-full">
               <article
-                className="rv group flex h-full flex-col border border-border bg-sand/20 px-7 pb-8 pt-8 text-center transition-[transform,background-color,border-color,box-shadow] duration-500 ease-[var(--ease-out-lux)] hover:-translate-y-1 hover:border-maroon/35 hover:bg-sand/35 hover:shadow-[0_18px_40px_-28px_oklch(0.28_0.1_28/0.35)]"
+                className="rv group flex h-full flex-col border border-border bg-sand/20 px-7 pb-8 pt-7 text-center transition-[transform,background-color,border-color,box-shadow] duration-500 ease-[var(--ease-out-lux)] hover:-translate-y-1 hover:border-maroon/35 hover:bg-sand/35 hover:shadow-[0_18px_40px_-28px_oklch(0.28_0.1_28/0.35)]"
                 style={d(i * 110)}
               >
-                <div className="mx-auto h-32 w-32 overflow-hidden rounded-full ring-4 ring-ivory transition-transform duration-500 ease-[var(--ease-out-lux)] group-hover:scale-105">
+                {/* Rectangular portrait — the photo zooms gently inside the frame on hover */}
+                <div className="aspect-[4/5] w-full overflow-hidden border border-border bg-ivory">
                   <img
                     src={m.img}
                     alt={`${m.name}, ${m.role}`}
                     loading="lazy"
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-cover object-top transition-transform duration-700 ease-[var(--ease-out-lux)] group-hover:scale-105"
                   />
                 </div>
                 <h3 className="mt-6 font-display text-2xl text-olive transition-colors duration-300 group-hover:text-maroon">

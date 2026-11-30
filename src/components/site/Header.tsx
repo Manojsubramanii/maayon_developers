@@ -54,9 +54,9 @@ export function Header() {
           <Link
             to="/"
             aria-label="Maayon Developers home"
-            className="logo-mark flex shrink-0 items-center gap-2.5 sm:gap-3 md:gap-3.5"
+            className="logo-mark flex shrink-0 items-center gap-3 sm:gap-3.5 md:gap-4"
           >
-            <span className="relative -mt-0.5 block h-8 w-7 shrink-0 sm:h-9 sm:w-8 md:-mt-1 md:h-11 md:w-10">
+            <span className="relative -mt-0.5 block h-9 w-8 shrink-0 sm:h-10 sm:w-9 md:-mt-1 md:h-12 md:w-11 xl:h-14 xl:w-12">
               <img
                 src={logoIvory}
                 alt=""
@@ -76,7 +76,7 @@ export function Header() {
                 }`}
               />
             </span>
-            <span className="font-display whitespace-nowrap text-lg tracking-[0.04em] sm:text-xl sm:tracking-[0.05em] md:text-[1.7rem] md:tracking-[0.06em]">
+            <span className="font-display whitespace-nowrap text-xl tracking-[0.04em] sm:text-2xl sm:tracking-[0.05em] md:text-[1.9rem] md:tracking-[0.06em] xl:text-[2.15rem]">
               Maayon Developers
             </span>
           </Link>

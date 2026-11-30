@@ -1,12 +1,12 @@
 {
-  "projectId": "analog-wavelet-ng33w",
-  "appId": "1:45439381525:web:d2ba1adee3fac6cd8d5e1c",
-  "apiKey": "AIzaSyDhgGooYsA51XkDwSfqt_1pL8IZe1XuXV8",
-  "authDomain": "analog-wavelet-ng33w.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-identityrevivals-336b3f29-f61d-4e45-bb6f-6b0927694069",
-  "storageBucket": "analog-wavelet-ng33w.firebasestorage.app",
-  "messagingSenderId": "45439381525",
-  "measurementId": "",
-  "oAuthClientId": "45439381525-mberjpg5kf12281rt2n8ru55cu5e86fk.apps.googleusercontent.com",
+  "projectId": "maayondevelopers-ecf87",
+  "appId": "1:1082472209516:web:b4becb12601db1c705cc49",
+  "apiKey": "AIzaSyA-aABRF5gnPhzVfL5yB2Pb4sxJ8ymKgy4",
+  "authDomain": "maayondevelopers-ecf87.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "maayondevelopers-ecf87.firebasestorage.app",
+  "messagingSenderId": "1082472209516",
+  "measurementId": "G-8LEHVTMZKF",
+  "oAuthClientId": "",
   "recaptchaSiteKey": ""
 }
