@@ -300,7 +300,7 @@ function ProjectView({ p }: { p: Project }) {
               <div className="flex items-center justify-between gap-3 border-b border-border pb-4">
                 <p className="eyebrow text-bronze-ink">Project Details</p>
                 <span className="eyebrow tabular-nums text-maroon">
-                  {String(facts.length).padStart(2, "0")} Specs
+                 
                 </span>
               </div>
               <dl className="divide-y divide-border">
