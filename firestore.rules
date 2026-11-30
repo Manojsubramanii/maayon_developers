@@ -1,0 +1,185 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSlug(slug) {
+      return slug is string && slug.size() >= 1 && slug.size() <= 128 && slug.matches('^[a-z0-9]+(?:-[a-z0-9]+)*$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedAdminEmail() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email == 'manojshivan2003@gmail.com'
+          || request.auth.token.email == 'maayondevelopers@gmail.com'
+        );
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        isVerifiedAdminEmail()
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidEnquiryCreate(data) {
+      return data.keys().hasAll(['name', 'phone', 'email', 'interest', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['name', 'phone', 'email', 'interest', 'message', 'status', 'createdAt'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 32
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.interest is string && data.interest.size() >= 1 && data.interest.size() <= 100
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 3000
+        && data.status == 'new'
+        && data.createdAt == request.time;
+    }
+
+    function isValidEnquiryUpdate(data) {
+      return data.keys().hasAll(['name', 'phone', 'email', 'interest', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['name', 'phone', 'email', 'interest', 'message', 'status', 'createdAt'])
+        && data.status is string
+        && data.status in ['new', 'contacted', 'closed']
+        && data.name == existing().name
+        && data.phone == existing().phone
+        && data.email == existing().email
+        && data.interest == existing().interest
+        && data.message == existing().message
+        && data.createdAt == existing().createdAt;
+    }
+
+    function isValidProject(data, slugId) {
+      return data.keys().hasAll(['slug', 'n', 'name', 'loc', 'status', 'tagline', 'line', 'overview', 'img', 'gallery', 'createdAt'])
+        && data.keys().hasOnly(['slug', 'n', 'name', 'loc', 'status', 'tagline', 'line', 'overview', 'address', 'mapQuery', 'brochure', 'img', 'gallery', 'createdAt'])
+        && data.slug is string && data.slug == slugId && isValidSlug(data.slug)
+        && data.n is string && data.n.size() >= 1 && data.n.size() <= 16
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 160
+        && data.loc is string && data.loc.size() >= 1 && data.loc.size() <= 160
+        && data.status is string && data.status in ['Ongoing', 'Upcoming', 'Completed']
+        && data.tagline is string && data.tagline.size() >= 1 && data.tagline.size() <= 240
+        && data.line is string && data.line.size() >= 1 && data.line.size() <= 500
+        && data.overview is string && data.overview.size() >= 1 && data.overview.size() <= 8000
+        && isOptionalString(data, 'address', 300)
+        && isOptionalString(data, 'mapQuery', 300)
+        && isOptionalString(data, 'brochure', 1000)
+        && data.img is string && data.img.size() >= 1 && data.img.size() <= 900000
+        && data.gallery is list && data.gallery.size() <= 3
+        && (data.gallery.size() < 1 || (data.gallery[0] is string && data.gallery[0].size() <= 900000))
+        && (data.gallery.size() < 2 || (data.gallery[1] is string && data.gallery[1].size() <= 900000))
+        && (data.gallery.size() < 3 || (data.gallery[2] is string && data.gallery[2].size() <= 900000))
+        && data.createdAt is number && data.createdAt >= 0;
+    }
+
+    function isValidProjectOverride(data) {
+      return data.keys().hasOnly(['status', 'line', 'hidden', 'brochure'])
+        && isOptionalString(data, 'status', 60)
+        && isOptionalString(data, 'line', 500)
+        && isOptionalString(data, 'brochure', 1000)
+        && (!('hidden' in data) || data.hidden is bool);
+    }
+
+    function isValidBanner(data) {
+      return data.keys().hasAll(['title', 'img', 'active', 'order', 'createdAt'])
+        && data.keys().hasOnly(['title', 'text', 'img', 'linkLabel', 'linkUrl', 'active', 'order', 'createdAt'])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && isOptionalString(data, 'text', 600)
+        && data.img is string && data.img.size() >= 1 && data.img.size() <= 900000
+        && isOptionalString(data, 'linkLabel', 80)
+        && isOptionalString(data, 'linkUrl', 1000)
+        && data.active is bool
+        && data.order is number && data.order >= 0 && data.order <= 10000
+        && data.createdAt is number && data.createdAt >= 0;
+    }
+
+    // Enquiries: public can create; only admins can read/update/delete (PII protected)
+    match /enquiries/{enquiryId} {
+      allow get: if isValidId(enquiryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(enquiryId) && isValidEnquiryCreate(incoming());
+      allow update: if isValidId(enquiryId)
+        && isAdmin()
+        && isValidEnquiryUpdate(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isValidId(enquiryId) && isAdmin();
+    }
+
+    // Projects added in admin: public read, admin write
+    match /projects/{projectSlug} {
+      allow get: if isValidSlug(projectSlug);
+      allow list: if true;
+      allow create: if isAdmin() && isValidSlug(projectSlug) && isValidProject(incoming(), projectSlug);
+      allow update: if isAdmin()
+        && isValidSlug(projectSlug)
+        && isValidProject(incoming(), projectSlug)
+        && incoming().slug == existing().slug
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'n', 'name', 'loc', 'status', 'tagline', 'line', 'overview',
+          'address', 'mapQuery', 'brochure', 'img', 'gallery'
+        ]);
+      allow delete: if isAdmin() && isValidSlug(projectSlug);
+    }
+
+    // Project overrides: public read, admin write
+    match /projectOverrides/{projectSlug} {
+      allow get: if isValidSlug(projectSlug);
+      allow list: if true;
+      allow create: if isAdmin() && isValidSlug(projectSlug) && isValidProjectOverride(incoming());
+      allow update: if isAdmin()
+        && isValidSlug(projectSlug)
+        && isValidProjectOverride(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'line', 'hidden', 'brochure']);
+      allow delete: if isAdmin() && isValidSlug(projectSlug);
+    }
+
+    // Home page banners: public read, admin write
+    match /banners/{bannerId} {
+      allow get: if isValidId(bannerId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(bannerId) && isValidBanner(incoming());
+      allow update: if isAdmin()
+        && isValidId(bannerId)
+        && isValidBanner(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'text', 'img', 'linkLabel', 'linkUrl', 'active', 'order'
+        ]);
+      allow delete: if isAdmin() && isValidId(bannerId);
+    }
+
+    // Admin allowlist: readable by self or admin; never client-writable
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // Startup connection test document
+    match /test/connection {
+      allow get: if true;
+    }
+  }
+}

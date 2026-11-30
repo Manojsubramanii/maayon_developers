@@ -1,0 +1,220 @@
+{
+  "entities": {
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "A customer enquiry submitted from the public Contact Us page.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Customer full name",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Customer phone number",
+          "minLength": 5,
+          "maxLength": 32
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Customer email address",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "interest": {
+          "type": "string",
+          "description": "Enquiry topic",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "message": {
+          "type": "string",
+          "description": "Enquiry details",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "closed"],
+          "description": "Admin workflow status"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of enquiry creation"
+        }
+      },
+      "required": ["name", "phone", "email", "interest", "message", "status", "createdAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A real estate project published by an admin.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "n": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "loc": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Ongoing", "Upcoming", "Completed"]
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "line": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "overview": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "mapQuery": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "brochure": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "img": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900000
+        },
+        "gallery": {
+          "type": "array",
+          "description": "Up to 3 gallery image URLs or compressed data URLs"
+        },
+        "createdAt": {
+          "type": "number"
+        }
+      },
+      "required": ["slug", "n", "name", "loc", "status", "tagline", "line", "overview", "img", "gallery", "createdAt"]
+    },
+    "ProjectOverride": {
+      "title": "ProjectOverride",
+      "description": "Admin override for a built-in project (status, summary line, visibility, brochure).",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "line": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "brochure": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Promotional banner displayed on the home page.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "img": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900000
+        },
+        "linkLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "linkUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "order": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "number"
+        }
+      },
+      "required": ["title", "img", "active", "order", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Customer enquiries submitted via the public Contact form; readable and manageable only by admins."
+    },
+    "/projects/{projectSlug}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Admin-added projects; publicly readable on the website, writable only by admins."
+    },
+    "/projectOverrides/{projectSlug}": {
+      "schema": { "$ref": "#/entities/ProjectOverride" },
+      "description": "Admin overrides for built-in projects; publicly readable on the website, writable only by admins."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Home page promotional banners; publicly readable on the website, writable only by admins."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Allowlisted admin UIDs."
+    }
+  }
+}
